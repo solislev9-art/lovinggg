@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 200 30% 6%;
+    --foreground: 180 100% 90%;
+
+    --card: 200 25% 10%;
+    --card-foreground: 180 100% 90%;
+
+    --popover: 200 30% 8%;
+    --popover-foreground: 180 100% 90%;
+
+    --primary: 180 100% 50%;
+    --primary-foreground: 200 30% 6%;
+    --primary-glow: 180 100% 60%;
+
+    --secondary: 200 20% 15%;
+    --secondary-foreground: 180 100% 90%;
+
+    --muted: 200 20% 12%;
+    --muted-foreground: 180 20% 60%;
+
+    --accent: 160 100% 50%;
+    --accent-foreground: 200 30% 6%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 50% 25%;
+    --input: 180 50% 20%;
+    --ring: 180 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Cyber gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(180 100% 50%), hsl(160 100% 50%));
+    --gradient-cyber: linear-gradient(135deg, hsl(200 30% 6%), hsl(180 50% 10%));
+    --gradient-glow: radial-gradient(circle at center, hsl(180 100% 50% / 0.15), transparent 70%);
+    
+    /* Shadows & effects */
+    --shadow-glow: 0 0 20px hsl(180 100% 50% / 0.5), 0 0 40px hsl(180 100% 50% / 0.3);
+    --shadow-card: 0 4px 20px hsl(180 100% 50% / 0.1);
+    --text-glow: 0 0 10px hsl(180 100% 50% / 0.8);
+    
+    /* Grid effect */
+    --grid-color: hsl(180 50% 25% / 0.3);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  body {
+    background-image: 
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: -1px -1px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
